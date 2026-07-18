@@ -1,0 +1,123 @@
+[
+  {
+    "id": "1",
+    "category": "company",
+    "questions": [
+      "What is your company name?",
+      "Who made you?",
+      "What company owns this chatbot?",
+      "Tell me about the company",
+      "Which organization built you?"
+    ],
+    "answer": "We are AI Corp, a cutting-edge AI company dedicated to building premium intelligent chatbots and NLP solutions!"
+  },
+  {
+    "id": "2",
+    "category": "hours",
+    "questions": [
+      "What are your business hours?",
+      "When are you open?",
+      "What is your schedule?",
+      "What time do you open?",
+      "When does the office close?"
+    ],
+    "answer": "Our business hours are Monday through Friday, 9:00 AM to 6:00 PM (IST). We are closed on weekends and public holidays."
+  },
+  {
+    "id": "3",
+    "category": "contact",
+    "questions": [
+      "How can I contact support?",
+      "What is your email?",
+      "Give me your phone number",
+      "How do I reach you?",
+      "What is the support email address?",
+      "How can I get in touch with you?"
+    ],
+    "answer": "You can reach our support team at support@ai.com or call us at +1-800-555-0199. We typically respond within 2 business hours."
+  },
+  {
+    "id": "4",
+    "category": "location",
+    "questions": [
+      "Where is your office located?",
+      "What is your address?",
+      "Where are you based?",
+      "Where can I find you?",
+      "What city are you in?"
+    ],
+    "answer": "Our headquarters is located at 123 Glassmorphism Blvd, Suite 400, Silicon Valley, CA 94025, USA."
+  },
+  {
+    "id": "5",
+    "category": "pricing",
+    "questions": [
+      "How much does it cost?",
+      "What are your pricing plans?",
+      "Is there a free trial?",
+      "How much do you charge?",
+      "What is the subscription fee?"
+    ],
+    "answer": "We offer three plans: Free (basic features), Pro at $29/month, and Enterprise at custom pricing. All plans come with a 14-day free trial!"
+  },
+  {
+    "id": "6",
+    "category": "refund",
+    "questions": [
+      "What is your refund policy?",
+      "Can I get a refund?",
+      "How do I request a refund?",
+      "Is there a money back guarantee?",
+      "Do you give refunds?"
+    ],
+    "answer": "We offer a 30-day money-back guarantee on all paid plans. Contact support@ai.com to initiate a refund request."
+  },
+  {
+    "id": "7",
+    "category": "technology",
+    "questions": [
+      "What technology powers you?",
+      "What programming language are you built with?",
+      "How does your AI work?",
+      "What NLP techniques do you use?",
+      "Are you machine learning based?"
+    ],
+    "answer": "I am built with Java, using a custom NLP pipeline featuring a Porter Stemmer, TF-IDF vectorization, and Cosine Similarity for intent classification — all running on an embedded Javalin web server!"
+  },
+  {
+    "id": "8",
+    "category": "security",
+    "questions": [
+      "Is my data secure?",
+      "How do you protect my information?",
+      "Do you store my conversations?",
+      "What is your privacy policy?",
+      "Is this chatbot secure?"
+    ],
+    "answer": "Your privacy is our top priority. Conversations are not stored beyond the session. All data is encrypted in transit using TLS 1.3. Read our full privacy policy at ai.com/privacy."
+  },
+  {
+    "id": "9",
+    "category": "features",
+    "questions": [
+      "What can you do?",
+      "What features do you have?",
+      "What are your capabilities?",
+      "Can you help me?",
+      "What services do you offer?"
+    ],
+    "answer": "I can answer FAQs, provide company info, tell you the current time and date, help with support queries, and learn new topics through our Training Center! I use real NLP and ML to understand your questions."
+  },
+  {
+    "id": "10",
+    "category": "integration",
+    "questions": [
+      "Can I integrate the chatbot into my website?",
+      "Do you have an API?",
+      "How do I embed the chatbot?",
+      "Is there a widget available?",
+      "Can I use this chatbot on my platform?"
+    ],
+    "answer": "Yes! We provide a REST API and embeddable JavaScript widget. Visit our developer portal at ai.com/developers for full documentation and integration guides."
+  }
+]

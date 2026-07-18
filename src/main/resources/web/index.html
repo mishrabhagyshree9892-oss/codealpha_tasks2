@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI NLP Chatbot</title>
+  <meta name="description" content="An interactive Java-powered NLP chatbot with TF-IDF classification and real-time training capabilities." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Animated Background ─────────────────────────────────────────── -->
+  <div class="bg-gradient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- ── Main Layout ─────────────────────────────────────────────────── -->
+  <div class="app-shell">
+
+    <!-- ── Header ──────────────────────────────────────────────────── -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="17" stroke="url(#g1)" stroke-width="2"/>
+            <path d="M10 23 Q18 10 26 23" stroke="url(#g2)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <circle cx="13" cy="15" r="2.5" fill="url(#g2)"/>
+            <circle cx="23" cy="15" r="2.5" fill="url(#g2)"/>
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#a78bfa"/>
+                <stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#c4b5fd"/>
+                <stop offset="1" stop-color="#7dd3fc"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-name">AI<span>Chatbot</span></h1>
+          <p class="brand-subtitle">Java NLP Chatbot Engine</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-live" id="status-badge">● Live</span>
+        <span class="badge badge-tech">TF-IDF + Cosine Sim</span>
+        <span class="badge badge-lang">Java 17</span>
+      </div>
+      <nav class="header-tabs" role="tablist">
+        <button class="tab-btn active" id="tab-chat" role="tab" aria-selected="true" aria-controls="panel-chat" onclick="switchTab('chat')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Chat
+        </button>
+        <button class="tab-btn" id="tab-train" role="tab" aria-selected="false" aria-controls="panel-train" onclick="switchTab('train')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Training Center
+        </button>
+      </nav>
+    </header>
+
+    <!-- ── Main Content ─────────────────────────────────────────────── -->
+    <main class="app-main">
+
+      <!-- ── Chat Panel ──────────────────────────────────────────── -->
+      <section class="panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
+        <div class="chat-layout">
+
+          <!-- Messages Window -->
+          <div class="chat-window">
+            <div class="messages-container" id="messages" role="log" aria-live="polite" aria-atomic="false">
+              <!-- Welcome Message -->
+              <div class="message bot-message welcome-message" id="msg-welcome">
+                <div class="avatar bot-avatar" aria-hidden="true">🤖</div>
+                <div class="message-body">
+                  <div class="message-bubble">
+                    <p>👋 Hello! I'm the <strong>AI NLP Chatbot</strong> — powered by Java with a custom TF-IDF + Cosine Similarity engine.</p>
+                    <p style="margin-top:8px">Try asking me about our <em>company</em>, <em>pricing</em>, <em>contact info</em>, <em>business hours</em>, or say <code>hello</code> / <code>help</code>!</p>
+                  </div>
+                  <div class="message-meta">
+                    <span class="match-badge rule">Rule Match</span>
+                    <span class="confidence-text">Confidence: 100%</span>
+                    <span class="timestamp" id="welcome-time"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator hidden" id="typing-indicator" aria-label="Bot is typing">
+              <div class="avatar bot-avatar" aria-hidden="true">🤖</div>
+              <div class="typing-bubbles">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input Area -->
+          <div class="chat-input-area">
+            <div class="input-wrapper">
+              <textarea
+                id="chat-input"
+                class="chat-input"
+                rows="1"
+                placeholder="Type your message… (Enter to send)"
+                aria-label="Chat message input"
+                maxlength="500"
+              ></textarea>
+              <button class="send-btn" id="send-btn" onclick="sendMessage()" aria-label="Send message" title="Send">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+            <div class="quick-prompts">
+              <span class="prompt-label">Try:</span>
+              <button class="quick-btn" onclick="quickSend('Hello!')">Hello!</button>
+              <button class="quick-btn" onclick="quickSend('What are your business hours?')">Business Hours</button>
+              <button class="quick-btn" onclick="quickSend('How can I contact support?')">Contact Support</button>
+              <button class="quick-btn" onclick="quickSend('What is your refund policy?')">Refund Policy</button>
+              <button class="quick-btn" onclick="quickSend('What time is it?')">Current Time</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diagnostics Sidebar -->
+        <aside class="diagnostics-panel" id="diagnostics-panel" aria-label="NLP Diagnostics">
+          <div class="diag-header">
+            <h2 class="diag-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+              NLP Diagnostics
+            </h2>
+            <button class="diag-toggle" onclick="clearDiagnostics()" title="Clear diagnostics" aria-label="Clear diagnostics">✕</button>
+          </div>
+
+          <div class="diag-body" id="diag-body">
+            <div class="diag-empty" id="diag-empty">
+              <div class="diag-empty-icon">⚡</div>
+              <p>Send a message to see real-time NLP analysis here.</p>
+            </div>
+
+            <div class="diag-content hidden" id="diag-content">
+              <div class="diag-section">
+                <div class="diag-section-label">Match Type</div>
+                <div class="diag-badge-wrap" id="diag-match-type"></div>
+              </div>
+              <div class="diag-section">
+                <div class="diag-section-label">Confidence Score</div>
+                <div class="diag-confidence">
+                  <div class="confidence-bar-bg">
+                    <div class="confidence-bar-fill" id="diag-conf-bar" style="width:0%"></div>
+                  </div>
+                  <span class="conf-pct" id="diag-conf-pct">0%</span>
+                </div>
+              </div>
+              <div class="diag-section">
+                <div class="diag-section-label">Stemmed Tokens</div>
+                <div class="diag-tokens" id="diag-tokens"></div>
+              </div>
+              <div class="diag-section" id="diag-matched-q-wrap">
+                <div class="diag-section-label">Matched Training Question</div>
+                <div class="diag-matched-q" id="diag-matched-q"></div>
+              </div>
+              <div class="diag-section" id="diag-category-wrap">
+                <div class="diag-section-label">Category</div>
+                <div class="diag-category" id="diag-category"></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ── Training Center Panel ────────────────────────────────── -->
+      <section class="panel hidden" id="panel-train" role="tabpanel" aria-labelledby="tab-train">
+        <div class="train-layout">
+
+          <!-- Add New Intent Form -->
+          <div class="train-card glass-card" id="train-form-card">
+            <div class="train-card-header">
+              <h2>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Train New Intent
+              </h2>
+              <p class="train-card-subtitle">Add a new question/answer pair to teach the bot.</p>
+            </div>
+
+            <form class="train-form" id="train-form" onsubmit="submitTraining(event)">
+              <div class="form-group">
+                <label for="train-category" class="form-label">Category</label>
+                <input type="text" id="train-category" class="form-input" placeholder="e.g. shipping, returns, billing" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Training Questions <span class="form-hint">(add multiple variations)</span></label>
+                <div id="questions-list" class="questions-list">
+                  <div class="question-row" id="q-row-0">
+                    <input type="text" class="form-input q-input" id="q-0" placeholder="Question variation 1" required />
+                    <button type="button" class="q-remove-btn hidden" onclick="removeQuestion(0)" aria-label="Remove question">✕</button>
+                  </div>
+                </div>
+                <button type="button" class="add-q-btn" id="add-q-btn" onclick="addQuestion()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add Another Variation
+                </button>
+              </div>
+
+              <div class="form-group">
+                <label for="train-answer" class="form-label">Bot Answer</label>
+                <textarea id="train-answer" class="form-input form-textarea" rows="4" placeholder="The response the bot will give…" required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary" id="train-submit-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  Train Bot
+                </button>
+                <button type="button" class="btn-ghost" onclick="resetTrainForm()">Reset</button>
+              </div>
+            </form>
+
+            <div class="train-toast hidden" id="train-toast"></div>
+          </div>
+
+          <!-- Existing Intents Table -->
+          <div class="train-card glass-card" id="intents-list-card">
+            <div class="train-card-header">
+              <h2>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Trained Intents
+              </h2>
+              <button class="btn-ghost btn-sm" onclick="loadIntents()" aria-label="Refresh intents">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                Refresh
+              </button>
+            </div>
+
+            <div class="intents-container" id="intents-container">
+              <div class="loading-state" id="intents-loading">
+                <div class="spinner"></div>
+                <p>Loading intents…</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ── Footer ──────────────────────────────────────────────────── -->
+    <footer class="app-footer">
+      <span>AI NLP Chatbot — Built with Java 17, Javalin &amp; custom TF-IDF engine</span>
+      <span class="footer-sep">|</span>
+      <span id="footer-intent-count">Loading…</span>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
